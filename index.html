@@ -1,0 +1,2767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Situación energética de Colombia — 4 indicadores clave</title>
+  <meta name="description" content="Seguimiento a la situación energética de Colombia: nivel de embalses, demanda, déficit de generación y generación térmica, con escenarios y recomendaciones de ahorro.">
+  <meta name="theme-color" content="#0B1220">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="4 indicadores clave sobre la situación energética de Colombia">
+  <meta property="og:description" content="El respaldo de los generadores térmicos es determinante para preservar los embalses y evitar un racionamiento.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563EB' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2L4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Light theme for Topbar, Dashboard (Indicators) & Scenarios */
+      --bg-light-page: #F4F6FA;
+      --bg-light-card: #FFFFFF;
+      --bg-light-bar: #FFFFFF;
+      --bg-light-subtle: #EEF2F8;
+      --border-light: rgba(15, 23, 42, 0.09);
+      --border-light-strong: rgba(15, 23, 42, 0.16);
+      --text-light-primary: #0F172A;
+      --text-light-secondary: #475569;
+
+      /* Vivid status colors for white background */
+      --vivid-red: #E11D48;
+      --vivid-amber: #D97706;
+      --vivid-green: #059669;
+      --vivid-blue: #2563EB;
+
+      /* Dark theme for Recommendations & Footer */
+      --bg-dark-section: #0B1220;
+      --bg-dark-card: #151D2E;
+      --bg-dark-bar: #080D18;
+      --border-dark: rgba(255, 255, 255, 0.08);
+      --text-dark-primary: #FFFFFF;
+      --text-dark-secondary: #8B94A7;
+
+      /* Vivid category colors for dark Recommendations */
+      --cat-hogares: #3DDC97;
+      --cat-negocios: #3B82F6;
+      --cat-industria: #FFB020;
+      --cat-ciudad: #A855F7;
+
+      --radius-card: 16px;
+      --gap-grid: 16px;
+      --margin-page: 24px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-light-page);
+      color: var(--text-light-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    /* ================= TOP BAR (LIGHT) ================= */
+    .topbar {
+      width: 100%;
+      background-color: var(--bg-light-bar);
+      border-bottom: 1px solid var(--border-light);
+      padding: 16px var(--margin-page);
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-self: start;
+    }
+
+    .brand-logo img {
+      display: block;
+      height: 52px;
+      width: auto;
+    }
+
+    @media (max-width: 720px) {
+      .brand-logo img { height: 36px; }
+    }
+
+    .logo-slot {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      justify-self: start;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px dashed rgba(15, 23, 42, 0.22);
+      color: var(--text-light-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .logo-slot svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--text-light-secondary);
+      flex-shrink: 0;
+    }
+
+    .topbar-center {
+      text-align: center;
+    }
+
+    .topbar-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-light-primary);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .topbar-subtitle {
+      font-size: 13px;
+      color: var(--text-light-secondary);
+      margin-top: 2px;
+    }
+
+    .topbar-meta {
+      justify-self: end;
+      text-align: right;
+    }
+
+    .topbar-updated {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-light-primary);
+    }
+
+    .topbar-sources {
+      font-size: 12px;
+      color: var(--text-light-secondary);
+      margin-top: 2px;
+      letter-spacing: 0.03em;
+    }
+
+    /* ================= LIGHT BAND (SECTIONS 1 & 2) ================= */
+    .light-band {
+      width: 100%;
+      background-color: var(--bg-light-page);
+      padding: 32px var(--margin-page) 48px;
+    }
+
+    .band-inner {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .section {
+      margin-bottom: 44px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-header {
+      margin-bottom: 20px;
+    }
+
+    /* 100% larger section titles (40px vs previous 20px) */
+    .section-title {
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 800;
+      color: var(--text-light-primary);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .section-subtitle {
+      font-size: 15px;
+      color: var(--text-light-secondary);
+      margin-top: 8px;
+      max-width: 820px;
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--gap-grid);
+    }
+
+    /* ================= LIGHT CARDS ================= */
+    .card {
+      background-color: var(--bg-light-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      padding: 20px 22px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title-group {
+      min-width: 150px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-light-primary);
+      line-height: 1.3;
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--text-light-secondary);
+      margin-top: 2px;
+    }
+
+    .card-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Status chips (vivid on light) */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .chip-amber {
+      color: #B45309;
+      background-color: rgba(217, 119, 6, 0.12);
+      border: 1px solid rgba(217, 119, 6, 0.28);
+    }
+
+    .chip-red {
+      color: #BE123C;
+      background-color: rgba(225, 29, 72, 0.11);
+      border: 1px solid rgba(225, 29, 72, 0.28);
+    }
+
+    .chip-green {
+      color: #047857;
+      background-color: rgba(5, 150, 105, 0.12);
+      border: 1px solid rgba(5, 150, 105, 0.28);
+    }
+
+    /* ================= SHARE MENU ================= */
+    .share-wrapper {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .share-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-light-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .share-btn:hover,
+    .share-btn[aria-expanded="true"] {
+      color: var(--text-light-primary);
+      background-color: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+
+    .share-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .share-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      width: 176px;
+      background-color: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 12px;
+      padding: 6px;
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+
+    .share-menu.open {
+      display: flex;
+    }
+
+    .share-menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-light-primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+
+    .share-menu-item:hover {
+      background-color: rgba(15, 23, 42, 0.05);
+    }
+
+    .share-menu-item svg {
+      width: 15px;
+      height: 15px;
+      color: var(--text-light-secondary);
+      flex-shrink: 0;
+    }
+
+    .share-menu-divider {
+      height: 1px;
+      background-color: rgba(15, 23, 42, 0.08);
+      margin: 4px 2px;
+    }
+
+    /* Dark overrides for share inside Recommendations */
+    .dark-band .share-btn {
+      color: var(--text-dark-secondary);
+    }
+
+    .dark-band .share-btn:hover,
+    .dark-band .share-btn[aria-expanded="true"] {
+      color: var(--text-dark-primary);
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .dark-band .share-menu {
+      background-color: #0F1726;
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .dark-band .share-menu-item {
+      color: var(--text-dark-primary);
+    }
+
+    .dark-band .share-menu-item:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .dark-band .share-menu-item svg {
+      color: var(--text-dark-secondary);
+    }
+
+    .dark-band .share-menu-divider {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* ================= SECTION 1: KEY INDICATORS ================= */
+    .indicators-col {
+      grid-column: span 12;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--gap-grid);
+    }
+
+    .video-col {
+      grid-column: span 4;
+      display: flex;
+    }
+
+    .video-card {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .video-frame {
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 9 / 16;
+      background-color: var(--bg-light-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      margin: 12px auto;
+    }
+
+    .video-frame:hover {
+      border-color: var(--vivid-blue);
+      background-color: #E5ECF6;
+    }
+
+    .play-ring {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--vivid-blue);
+      background-color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--vivid-blue);
+      transition: transform 0.15s ease;
+    }
+
+    .video-frame:hover .play-ring {
+      transform: scale(1.06);
+    }
+
+    .play-ring svg {
+      width: 22px;
+      height: 22px;
+      margin-left: 2px;
+    }
+
+    .video-duration {
+      font-size: 12px;
+      color: var(--text-light-secondary);
+      font-weight: 600;
+    }
+
+    .video-caption {
+      font-size: 13.5px;
+      color: var(--text-light-secondary);
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+
+    /* Indicator 1: Radial Gauge */
+    .gauge-wrap {
+      position: relative;
+      width: 210px;
+      height: 168px;
+      margin: 2px auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gauge-svg {
+      width: 210px;
+      height: 168px;
+      overflow: visible;
+    }
+
+    .gauge-arc-glow {
+      filter: drop-shadow(0 0 8px rgba(217, 119, 6, 0.25));
+    }
+
+    .gauge-center {
+      position: absolute;
+      top: 54%;
+      left: 50%;
+      transform: translate(-50%, -45%);
+      text-align: center;
+    }
+
+    .gauge-value {
+      font-size: clamp(36px, 2.8vw, 44px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--vivid-amber);
+    }
+
+    .gauge-target-label {
+      font-size: 11px;
+      color: var(--text-light-secondary);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .kpi-body {
+      font-size: 13.5px;
+      color: var(--text-light-secondary);
+      line-height: 1.5;
+      margin-top: auto;
+    }
+
+    /* Indicator 2, 3, 4 numbers */
+    .kpi-hero-block {
+      margin: 8px 0 16px;
+    }
+
+    .kpi-number-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-number-amber {
+      font-size: clamp(50px, 4.4vw, 72px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--vivid-amber);
+    }
+
+    .kpi-number-red {
+      font-size: clamp(54px, 5vw, 84px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.035em;
+      color: var(--vivid-red);
+    }
+
+    .kpi-number-dark {
+      font-size: clamp(48px, 4.2vw, 68px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--text-light-primary);
+    }
+
+    .kpi-unit {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-light-secondary);
+    }
+
+    .trend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background-color: rgba(217, 119, 6, 0.1);
+      border: 1px solid rgba(217, 119, 6, 0.25);
+      color: #B45309;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .trend-pill svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Indicator 3: Deficit Bar */
+    .scale-bar-wrap {
+      margin-top: 14px;
+    }
+
+    .scale-bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background-color: rgba(15, 23, 42, 0.08);
+      position: relative;
+      overflow: visible;
+    }
+
+    .scale-bar-fill-red {
+      width: 12%;
+      min-width: 24px;
+      height: 100%;
+      border-radius: 999px;
+      background-color: var(--vivid-red);
+      box-shadow: 0 0 12px rgba(225, 29, 72, 0.35);
+    }
+
+    .scale-bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-light-secondary);
+      margin-top: 7px;
+    }
+
+    .scale-bar-labels strong {
+      color: var(--vivid-red);
+      font-weight: 700;
+    }
+
+    /* Indicator 4: Thermal vs Target */
+    .target-subline {
+      font-size: 14px;
+      color: var(--text-light-secondary);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .thermal-bar-wrap {
+      margin: 14px 0;
+    }
+
+    .thermal-bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background-color: rgba(15, 23, 42, 0.08);
+      display: flex;
+      overflow: hidden;
+    }
+
+    .thermal-bar-current {
+      width: 95.24%;
+      height: 100%;
+      background-color: var(--vivid-blue);
+    }
+
+    .thermal-bar-gap {
+      width: 4.76%;
+      min-width: 10px;
+      height: 100%;
+      background-color: var(--vivid-amber);
+      box-shadow: 0 0 10px rgba(217, 119, 6, 0.4);
+    }
+
+    .thermal-bar-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-light-secondary);
+      margin-top: 7px;
+    }
+
+    .thermal-bar-legend span.gap-text {
+      color: #B45309;
+      font-weight: 700;
+    }
+
+    /* ================= SECTION 2: SCENARIOS TABLE (LIGHT) ================= */
+    .scenarios-card {
+      grid-column: span 12;
+      padding: 0;
+      overflow: visible;
+    }
+
+    .table-wrap {
+      width: 100%;
+    }
+
+    .scenarios-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .scenarios-table thead th {
+      padding: 16px 20px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-light-secondary);
+      border-bottom: 1px solid var(--border-light-strong);
+      background-color: #F8FAFC;
+      white-space: nowrap;
+    }
+
+    .scenarios-table thead th:first-child {
+      border-top-left-radius: var(--radius-card);
+    }
+
+    .scenarios-table thead th:last-child {
+      border-top-right-radius: var(--radius-card);
+    }
+
+    .scenarios-table tbody td {
+      padding: 16px 20px;
+      font-size: 14px;
+      color: var(--text-light-primary);
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: middle;
+    }
+
+    .scenarios-table tbody tr.scenario-end td {
+      border-bottom: 1px solid var(--border-light-strong);
+    }
+
+    .scenarios-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .scenario-name-cell {
+      width: 32%;
+      vertical-align: middle;
+      position: relative;
+    }
+
+    .scenario-cell-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .scenario-title-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .scenario-index {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background-color: var(--bg-light-subtle);
+      color: var(--text-light-primary);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .scenario-current-row .scenario-index {
+      background-color: var(--vivid-red);
+      color: #FFFFFF;
+    }
+
+    .scenario-current-cell {
+      border-left: 4px solid var(--vivid-red);
+    }
+
+    .scenario-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-light-primary);
+      line-height: 1.35;
+    }
+
+    .here-tag {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 6px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background-color: var(--vivid-red);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .thermal-cell-main {
+      font-weight: 700;
+      color: var(--text-light-primary);
+    }
+
+    .thermal-cell-sub {
+      font-size: 12.5px;
+      color: var(--text-light-secondary);
+      margin-left: 4px;
+    }
+
+    /* Protagonist date pill */
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .date-amber {
+      background-color: rgba(217, 119, 6, 0.12);
+      color: #B45309;
+    }
+
+    .date-red {
+      background-color: rgba(225, 29, 72, 0.12);
+      color: var(--vivid-red);
+    }
+
+    .date-green {
+      background-color: rgba(5, 150, 105, 0.14);
+      color: #047857;
+      border: 1px solid rgba(5, 150, 105, 0.35);
+      box-shadow: 0 0 16px rgba(5, 150, 105, 0.16);
+    }
+
+    .row-favorable td:not(.scenario-name-cell) {
+      background-color: rgba(5, 150, 105, 0.045);
+    }
+
+    .val-green {
+      color: #047857;
+      font-weight: 700;
+    }
+
+    .val-red {
+      color: var(--vivid-red);
+      font-weight: 700;
+    }
+
+    .val-amber {
+      color: #B45309;
+      font-weight: 700;
+    }
+
+    .table-takeaway {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border-light);
+      font-size: 13.5px;
+      color: var(--text-light-secondary);
+      background-color: #F8FAFC;
+      border-radius: 0 0 var(--radius-card) var(--radius-card);
+      font-weight: 500;
+    }
+
+    /* Mobile Scenario Cards (hidden on desktop) */
+    .mobile-scenarios {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mobile-scenario-card {
+      background-color: var(--bg-light-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      padding: 18px;
+    }
+
+    .mobile-scenario-card.is-current {
+      border-left: 4px solid var(--vivid-red);
+    }
+
+    .mobile-scenario-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .mobile-scenario-row {
+      padding: 14px;
+      border-radius: 12px;
+      background-color: #F8FAFC;
+      border: 1px solid var(--border-light);
+    }
+
+    .mobile-scenario-row.is-favorable {
+      background-color: rgba(5, 150, 105, 0.06);
+      border-color: rgba(5, 150, 105, 0.3);
+      box-shadow: 0 0 14px rgba(5, 150, 105, 0.12);
+    }
+
+    .mobile-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .mobile-row-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .mobile-metric-label {
+      font-size: 11.5px;
+      color: var(--text-light-secondary);
+    }
+
+    .mobile-metric-val {
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* ================= SECTION 3: RECOMMENDATIONS (DARK BAND) ================= */
+    .dark-band {
+      width: 100%;
+      background-color: var(--bg-dark-section);
+      color: var(--text-dark-primary);
+      padding: 52px var(--margin-page) 56px;
+    }
+
+    .dark-band .section-title {
+      color: var(--text-dark-primary);
+    }
+
+    .dark-band .section-subtitle {
+      color: var(--text-dark-secondary);
+    }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--gap-grid);
+      align-items: start;
+    }
+
+    .rec-card {
+      background-color: var(--bg-dark-card);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-card);
+      padding: 22px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .rec-card:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .rec-card[data-cat="hogares"] { --cat-color: var(--cat-hogares); --cat-color-light: #059669; --cat-bg: rgba(61, 220, 151, 0.14); --cat-bg-light: rgba(5, 150, 105, 0.12); --cat-border: rgba(61, 220, 151, 0.35); --cat-border-light: rgba(5, 150, 105, 0.35); }
+    .rec-card[data-cat="negocios"] { --cat-color: var(--cat-negocios); --cat-color-light: #2563EB; --cat-bg: rgba(59, 130, 246, 0.14); --cat-bg-light: rgba(37, 99, 235, 0.12); --cat-border: rgba(59, 130, 246, 0.35); --cat-border-light: rgba(37, 99, 235, 0.35); }
+    .rec-card[data-cat="industria"] { --cat-color: var(--cat-industria); --cat-color-light: #D97706; --cat-bg: rgba(255, 176, 32, 0.14); --cat-bg-light: rgba(217, 119, 6, 0.12); --cat-border: rgba(255, 176, 32, 0.35); --cat-border-light: rgba(217, 119, 6, 0.35); }
+    .rec-card[data-cat="ciudad"] { --cat-color: var(--cat-ciudad); --cat-color-light: #7C3AED; --cat-bg: rgba(168, 85, 247, 0.16); --cat-bg-light: rgba(124, 58, 237, 0.12); --cat-border: rgba(168, 85, 247, 0.38); --cat-border-light: rgba(124, 58, 237, 0.35); }
+
+    /* When clicked: entire category card changes to white */
+    .rec-card.is-open {
+      background-color: #FFFFFF;
+      border-color: var(--cat-border-light);
+      color: var(--text-light-primary);
+    }
+
+    .rec-card-top {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 4px;
+    }
+
+    .rec-card.is-open .share-btn {
+      color: var(--text-light-secondary);
+    }
+
+    .rec-card.is-open .share-btn:hover,
+    .rec-card.is-open .share-btn[aria-expanded="true"] {
+      color: var(--text-light-primary);
+      background-color: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+
+    .rec-card.is-open .share-menu {
+      background-color: #FFFFFF;
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+
+    .rec-card.is-open .share-menu-item {
+      color: var(--text-light-primary);
+    }
+
+    .rec-card.is-open .share-menu-item:hover {
+      background-color: rgba(15, 23, 42, 0.05);
+    }
+
+    .rec-card.is-open .share-menu-item svg {
+      color: var(--text-light-secondary);
+    }
+
+    .rec-card.is-open .share-menu-divider {
+      background-color: rgba(15, 23, 42, 0.08);
+    }
+
+    .rec-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-family: inherit;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4px 0 8px;
+    }
+
+    /* Raised/beveled tactile icon button */
+    .rec-big-icon {
+      width: 82px;
+      height: 82px;
+      border-radius: 20px;
+      background-color: var(--cat-bg);
+      border: 1.5px solid var(--cat-border);
+      color: var(--cat-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        0 5px 0 rgba(0, 0, 0, 0.45),
+        0 10px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .rec-trigger:hover .rec-big-icon {
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        0 7px 0 rgba(0, 0, 0, 0.45),
+        0 14px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .rec-trigger:active .rec-big-icon {
+      transform: translateY(3px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 2px 0 rgba(0, 0, 0, 0.45),
+        0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .rec-card.is-open .rec-big-icon {
+      background-color: var(--cat-bg-light);
+      border-color: var(--cat-border-light);
+      color: var(--cat-color-light);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        0 4px 0 rgba(15, 23, 42, 0.14),
+        0 8px 16px rgba(15, 23, 42, 0.1);
+    }
+
+    .rec-big-icon svg {
+      width: 38px;
+      height: 38px;
+    }
+
+    .rec-cat-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-dark-primary);
+      line-height: 1.25;
+      transition: color 0.2s ease;
+    }
+
+    .rec-card.is-open .rec-cat-title {
+      color: var(--text-light-primary);
+    }
+
+    .rec-cat-sub {
+      font-size: 13px;
+      color: var(--text-dark-secondary);
+      margin-top: 4px;
+      transition: color 0.2s ease;
+    }
+
+    .rec-card.is-open .rec-cat-sub {
+      color: var(--text-light-secondary);
+    }
+
+    .rec-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--cat-color);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .rec-card.is-open .rec-toggle-pill {
+      background-color: var(--cat-bg-light);
+      border-color: var(--cat-border-light);
+      color: var(--cat-color-light);
+    }
+
+    .rec-toggle-pill svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.2s ease;
+    }
+
+    .rec-card.is-open .rec-toggle-pill svg {
+      transform: rotate(180deg);
+    }
+
+    .rec-panel {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .rec-card.is-open .rec-panel {
+      display: block;
+      border-top-color: rgba(15, 23, 42, 0.1);
+    }
+
+    .rec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .rec-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #1E293B;
+      line-height: 1.45;
+    }
+
+    .rec-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cat-color-light);
+      min-width: 16px;
+      padding-top: 1px;
+    }
+
+    /* Indicators bottom callout box */
+    .indicators-callout {
+      margin-top: 16px;
+      background-color: #FEF3C7;
+      border: 1px solid #FCD34D;
+      border-left: 4px solid var(--vivid-amber);
+      border-radius: var(--radius-card);
+      padding: 18px 22px;
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.6;
+      color: #78350F;
+    }
+
+    /* Scenarios hover message */
+    .scenarios-hover-zone {
+      position: relative;
+    }
+
+    .scenarios-hover-tooltip {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 10px);
+      transform: translateX(-50%) translateY(6px);
+      width: min(680px, calc(100% - 24px));
+      background-color: #0F172A;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+      z-index: 40;
+    }
+
+    .scenarios-hover-zone:hover .scenarios-hover-tooltip,
+    .scenarios-hover-zone:focus-within .scenarios-hover-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= FOOTER: EMAIL REPORT (SOFT BLUE BOX) ================= */
+    .footer {
+      width: 100%;
+      background-color: var(--bg-light-page);
+      padding: 40px var(--margin-page) 48px;
+    }
+
+    /* ================= COMPARTE EL POWEROMETRO (CTA) ================= */
+    .share-cta {
+      max-width: 1440px;
+      margin: 0 auto;
+      background-color: #EBF3FE;
+      border: 1px solid #BFDBFE;
+      border-radius: var(--radius-card);
+      padding: 40px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .share-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 60px;
+      padding: 0 34px;
+      border-radius: 14px;
+      border: none;
+      background-color: var(--vivid-blue);
+      color: #FFFFFF;
+      font-family: 'Anton', 'Impact', 'Arial Narrow Bold', sans-serif;
+      font-size: clamp(20px, 2.4vw, 28px);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    .share-cta-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.34);
+    }
+
+    .share-cta-btn svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .share-cta-desc {
+      font-size: 15px;
+      color: var(--text-light-secondary);
+      max-width: 520px;
+    }
+
+    .share-cta-panel {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .share-cta-panel.open {
+      display: flex;
+    }
+
+    .share-cta-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid #BFDBFE;
+      background-color: #FFFFFF;
+      color: var(--text-light-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .share-cta-option:hover {
+      border-color: var(--vivid-blue);
+      color: var(--vivid-blue);
+    }
+
+    .share-cta-option svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .share-cta-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--vivid-blue);
+    }
+
+    /* ================= HERO INITIATIVE BANNER ================= */
+    .hero-band {
+      width: 100%;
+      background-color: #0B1220;
+      color: #FFFFFF;
+      padding: 64px var(--margin-page) 72px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(37px, 4.96vw, 64.5px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px auto 4px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-pill-blue {
+      color: #60A5FA;
+      background-color: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.42);
+    }
+
+    .hero-pill-orange {
+      color: #FB923C;
+      background-color: rgba(249, 115, 22, 0.16);
+      border: 1px solid rgba(249, 115, 22, 0.42);
+    }
+
+    .hero-pill-yellow {
+      color: #FACC15;
+      background-color: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+    }
+
+    .hero-pill-red {
+      color: #FF4D5E;
+      background-color: rgba(255, 77, 94, 0.16);
+      border: 1px solid rgba(255, 77, 94, 0.42);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(16px, 1.45vw, 19px);
+      font-weight: 400;
+      line-height: 1.55;
+      color: #CBD5E1;
+      max-width: 680px;
+      margin: 18px auto 28px;
+    }
+
+    .hero-video {
+      width: 100%;
+      max-width: 720px;
+      aspect-ratio: 16 / 9;
+      margin: 0 auto 32px;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: #0F172A;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-video video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 50%;
+    }
+
+    .hero-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 10px;
+      background-color: var(--vivid-blue);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .hero-cta-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .hero-cta-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ================= SITE FOOTER ================= */
+    .site-footer {
+      width: 100%;
+      background-color: var(--bg-dark-bar);
+      color: var(--text-dark-secondary);
+      padding: 24px var(--margin-page);
+      border-top: 1px solid var(--border-dark);
+      font-size: 12.5px;
+    }
+
+    .site-footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 24px;
+    }
+
+    .scenarios-mobile-note {
+      display: none;
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background-color: #0F172A;
+      color: #FFFFFF;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+
+    /* ================= ESCENARIOS INTERACTIVOS (sv-) ================= */
+    .scn-viz {
+      --sv-surface: #FFFFFF;
+      --sv-text: var(--text-light-primary);
+      --sv-muted: var(--text-light-secondary);
+      --sv-grid: rgba(15, 23, 42, 0.08);
+      --sv-axis: rgba(15, 23, 42, 0.2);
+      --sv-border: var(--border-light);
+      --sv-accent: var(--vivid-blue);
+      --sv-critical: var(--vivid-red);
+      --sv-critical-wash: rgba(225, 29, 72, 0.06);
+      --sv-good: var(--vivid-green);
+      --sv-hover: rgba(15, 23, 42, 0.035);
+      --sv-sel: rgba(37, 99, 235, 0.07);
+    }
+
+    .scn-viz .section-subtitle b { color: var(--text-light-primary); font-weight: 600; }
+
+    .sv-card {
+      background: var(--sv-surface);
+      border: 1px solid var(--sv-border);
+      border-radius: var(--radius-card);
+      padding: 20px 22px 12px;
+      margin-bottom: 16px;
+    }
+
+    .sv-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .sv-card-title { font-size: 17px; font-weight: 700; margin: 0; }
+    .sv-controls { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .sv-hint { font-size: 12.5px; color: var(--sv-muted); margin: 0; }
+
+    .sv-ghost-btn {
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--sv-muted);
+      background: transparent;
+      border: 1px solid var(--sv-border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color .12s, color .12s;
+    }
+    .sv-ghost-btn:hover { background: var(--sv-hover); color: var(--sv-text); }
+    .sv-ghost-btn[aria-pressed="true"] { color: var(--sv-text); border-color: var(--sv-axis); }
+
+    .scn-viz table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .scn-viz caption { text-align: left; font-size: 12.5px; color: var(--sv-muted); padding: 0 0 10px; }
+    .scn-viz th, .scn-viz td {
+      text-align: left;
+      padding: 12px 12px;
+      border-bottom: 1px solid var(--sv-grid);
+      vertical-align: middle;
+    }
+    .scn-viz thead th {
+      font-size: 11px;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--sv-muted);
+      font-weight: 700;
+      border-bottom: 1px solid var(--sv-axis);
+      padding-bottom: 9px;
+    }
+    .scn-viz tbody tr { cursor: pointer; transition: background-color .12s; }
+    .scn-viz tbody tr:hover { background: var(--sv-hover); }
+    .scn-viz tbody tr[aria-selected="true"] { background: var(--sv-sel); }
+    .scn-viz tbody tr:focus-visible { outline: 2px solid var(--sv-accent); outline-offset: -2px; }
+    .scn-viz td.sv-num { font-variant-numeric: tabular-nums; }
+
+    .sv-scn-cell {
+      font-weight: 700;
+      line-height: 1.35;
+      border-bottom: 1px solid var(--sv-axis) !important;
+      position: relative;
+      padding-right: 28px !important;
+      background: var(--sv-surface);
+    }
+    .sv-scn-cell .sv-bar { display: inline-block; width: 4px; height: 36px; border-radius: 2px; vertical-align: middle; margin-right: 10px; }
+    .sv-scn-cell .sv-name { display: inline-block; vertical-align: middle; max-width: 240px; }
+    .sv-scn-cell small { display: block; font-weight: 400; font-size: 12px; color: var(--sv-muted); margin-top: 3px; }
+
+    .sv-here {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background-color: var(--vivid-red);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .sv-gw { font-weight: 700; }
+    .sv-gw small { display: block; font-weight: 400; font-size: 12px; color: var(--sv-muted); }
+    .sv-date { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .sv-date.crit { color: var(--sv-critical); }
+    .sv-date.safe { color: var(--sv-good); }
+
+    .sv-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 3px 10px;
+      border: 1px solid var(--sv-border);
+      font-variant-numeric: tabular-nums;
+    }
+    .sv-chip.none { color: var(--sv-good); border-color: rgba(5, 150, 105, 0.35); }
+    .sv-chip.low { color: #B45309; border-color: rgba(217, 119, 6, 0.35); }
+    .sv-chip.high { color: var(--sv-critical); border-color: var(--sv-critical); }
+    .sv-ico { font-size: 11px; line-height: 1; }
+
+    .sv-chev {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%) rotate(0deg);
+      font-size: 18px;
+      line-height: 1;
+      color: var(--sv-muted);
+      transition: transform .2s, color .2s;
+    }
+    .sv-scn-cell[data-open="true"] .sv-chev { transform: translateY(-50%) rotate(90deg); color: var(--sv-text); }
+    .scn-viz tbody tr:hover .sv-chev { color: var(--sv-text); }
+
+    .sv-veil { display: inline-block; height: 9px; border-radius: 5px; background: var(--sv-grid); transition: background-color .15s; }
+    .scn-viz tbody tr:hover .sv-veil { background: var(--sv-axis); }
+    @keyframes svReveal { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+    .scn-viz td.sv-reveal { animation: svReveal .28s cubic-bezier(.2,.7,.3,1) both; }
+
+    .sv-th-short { display: none; }
+    .sv-tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .sv-tbl-scroll table { min-width: 660px; }
+    .sv-swipe { display: none; font-size: 12px; color: var(--sv-muted); margin: 0 0 8px; }
+
+    .sv-readout {
+      background: var(--sv-surface);
+      border: 1px solid var(--sv-border);
+      border-left: 4px solid var(--sv-accent);
+      border-radius: var(--radius-card);
+      padding: 20px 24px;
+    }
+    .sv-ro-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+    .sv-ro-top .sv-here { margin-top: 0; }
+    .sv-kicker { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--sv-muted); font-weight: 700; }
+    .sv-readout h3 { margin: 4px 0 12px; font-size: 20px; font-weight: 800; letter-spacing: -.015em; line-height: 1.3; }
+    .sv-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin: 0 0 16px;
+      padding: 14px 0;
+      border-top: 1px solid var(--sv-grid);
+      border-bottom: 1px solid var(--sv-grid);
+    }
+    .sv-stat .k { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--sv-muted); font-weight: 700; margin-bottom: 4px; }
+    .sv-stat .v { font-size: 28px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .sv-stat .v.crit { color: var(--sv-critical); }
+    .sv-stat .v.safe { color: var(--sv-good); }
+    .sv-stat .d { font-size: 12px; color: var(--sv-muted); margin-top: 3px; }
+    .sv-readout p { margin: 0 0 10px; font-size: 15px; line-height: 1.6; max-width: 78ch; color: var(--text-light-secondary); }
+    .sv-readout p.sv-lead { font-weight: 500; color: var(--sv-text); }
+    .sv-pull {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--sv-critical-wash);
+      border: 1px solid rgba(225, 29, 72, 0.18);
+      font-size: 14px;
+      line-height: 1.55;
+      color: #881337;
+    }
+    .sv-pull b { font-weight: 700; }
+    .sv-foot { margin-top: 14px; font-size: 12px; line-height: 1.6; color: var(--sv-muted); max-width: 90ch; }
+    .sv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    @media (max-width: 760px) {
+      .sv-swipe { display: block; }
+      .sv-scn-cell, .scn-viz thead th:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: var(--sv-surface);
+        box-shadow: 1px 0 0 var(--sv-grid);
+      }
+      .sv-tbl-scroll table { min-width: 440px; }
+      .sv-gw small { display: none; }
+      .sv-gw { font-size: 13px; }
+      .scn-viz th, .scn-viz td { padding: 10px 8px; }
+      .sv-th-long { display: none; }
+      .sv-th-short { display: inline; }
+      .sv-scn-cell { width: 122px; min-width: 122px; max-width: 122px; padding-right: 20px !important; white-space: normal; }
+      .sv-scn-cell .sv-name { max-width: 94px; }
+      .sv-scn-cell .sv-bar { height: 28px; margin-right: 7px; }
+      .sv-here { font-size: 9.5px; padding: 2px 6px; }
+      .sv-date, .scn-viz td.sv-num { font-size: 13px; }
+      .sv-card { padding: 14px 12px 8px; }
+      .sv-readout { padding: 16px 16px; }
+      .sv-readout h3 { font-size: 18px; }
+      .sv-stat .v { font-size: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scn-viz td.sv-reveal { animation: none; }
+    }
+
+    /* Tarjetas de indicadores: etiqueta y compartir debajo del título */
+    .indicators-col .card-head {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .indicators-col .card-head-actions {
+      justify-content: flex-start;
+    }
+
+    /* ================= DISPLAY TITLES (ANTON) ================= */
+    .hero-title,
+    .section-title {
+      font-family: 'Anton', 'Impact', 'Arial Narrow Bold', sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.005em;
+      line-height: 1.02;
+    }
+
+    .hero-title {
+      font-size: clamp(56px, 8vw, 112px);
+    }
+
+    .section-title {
+      font-size: clamp(36px, 4.2vw, 60px);
+    }
+
+    /* ================= RELOJ DE ACTUALIZACIÓN ================= */
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+    }
+
+    .update-clock {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px 7px 10px;
+      border-radius: 12px;
+      background-color: #0B1220;
+      color: #E2E8F0;
+      border: 1px solid rgba(37, 99, 235, 0.45);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+      line-height: 1;
+    }
+
+    .update-clock svg {
+      width: 22px;
+      height: 22px;
+      color: #60A5FA;
+      flex-shrink: 0;
+    }
+
+    .update-clock-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #94A3B8;
+    }
+
+    .update-clock-digits {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'SF Mono', 'Menlo', 'Consolas', ui-monospace, monospace;
+      font-size: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+    }
+
+    .uc-seg {
+      padding: 4px 7px;
+      border-radius: 6px;
+      background-color: rgba(255, 255, 255, 0.07);
+    }
+
+    .uc-sep {
+      color: #60A5FA;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1120px) {
+      .indicators-col {
+        grid-column: span 12;
+      }
+
+      .video-col {
+        grid-column: span 12;
+      }
+
+      .rec-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .scenarios-desktop-wrap {
+        display: none;
+      }
+
+      .mobile-scenarios {
+        display: flex;
+      }
+
+      .scenarios-mobile-note {
+        display: block;
+      }
+
+      .scenarios-hover-tooltip {
+        display: none;
+      }
+
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --margin-page: 16px;
+      }
+
+      .topbar-inner {
+        grid-template-columns: 1fr;
+        text-align: left;
+        gap: 12px;
+      }
+
+      .topbar-center {
+        text-align: left;
+      }
+
+      .topbar-meta {
+        justify-self: start;
+        text-align: left;
+      }
+
+      .indicators-col {
+        grid-template-columns: 1fr;
+      }
+
+      .rec-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .share-cta {
+        padding: 32px 14px;
+      }
+
+      .share-cta-btn {
+        width: 100%;
+        padding: 0 12px;
+        gap: 8px;
+        font-size: 20px;
+        white-space: nowrap;
+      }
+
+      .share-cta-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= TOP BAR (LIGHT) ================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-logo" href="#" aria-label="EnfraGen — inicio">
+        <img src="assets/logo-enfragen.png" alt="EnfraGen" width="800" height="284">
+      </a>
+
+      <div class="topbar-center">
+        <h1 class="topbar-title">Powerometro</h1>
+        <p class="topbar-subtitle">Datos energéticos del centro de monitoreo de Enfragen</p>
+      </div>
+
+      <div class="topbar-meta">
+        <div class="topbar-updated tabular">Actualizado: 11 dic 2026</div>
+        <div class="topbar-sources">XM · ASIC · CREG</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO: INICIATIVA ================= -->
+  <section class="hero-band" aria-labelledby="hero-iniciativa-titulo">
+    <div class="hero-inner">
+      <h2 id="hero-iniciativa-titulo" class="hero-title">
+        Powerometro
+      </h2>
+      <div class="hero-pills" aria-label="Indicadores incluidos">
+        <span class="hero-pill hero-pill-blue">Nivel de los embalses</span>
+        <span class="hero-pill hero-pill-orange">Demanda de energía</span>
+        <span class="hero-pill hero-pill-yellow">Déficit de generación de energía</span>
+        <span class="hero-pill hero-pill-red">Generación Térmica</span>
+      </div>
+      <p class="hero-subtitle">
+        Con estos 4 indicadores clave sobre la situación energética podemos sumar para concientizar a los colombianos sobre 2 temas: el reto que enfrentamos por el impacto de El Super Niño y la importancia del respaldo de las plantas térmicas.
+      </p>
+      <!-- VIDEO HERO 16:9: se reproduce sin sonido y, al terminar, espera 5 s y vuelve a empezar -->
+      <div class="hero-video">
+        <video id="hero-video" autoplay muted playsinline preload="auto" poster="assets/energia-poster.jpg" aria-label="Video: planta de energía, subestación y ciudad">
+          <source src="assets/energia-planta-subestacion-ciudad.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video.
+        </video>
+      </div>
+      <!-- TODO: reemplazar por la URL de la cuenta oficial en X -->
+      <a class="hero-cta-btn" href="https://x.com" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 4l16 16"></path>
+          <path d="M20 4L4 20"></path>
+        </svg>
+        <span>Síguenos en X</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= LIGHT BAND: INDICADORES + ESCENARIOS ================= -->
+  <main class="light-band">
+    <div class="band-inner">
+      <!-- ================= SECCIÓN 1: INDICADORES CLAVE ================= -->
+      <section class="section" aria-labelledby="sec-indicadores">
+        <div class="section-header">
+          <div class="title-row">
+            <h2 id="sec-indicadores" class="section-title">Powerometro</h2>
+            <!-- RELOJ DE ACTUALIZACIÓN: cambiar fecha aquí -->
+            <time class="update-clock" datetime="2026-12-11" aria-label="Actualizado el 11 de diciembre de 2026">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg>
+              <span class="update-clock-label">Actualizado</span>
+              <span class="update-clock-digits">
+                <span class="uc-seg">11</span><span class="uc-sep">·</span><span class="uc-seg">DIC</span><span class="uc-sep">·</span><span class="uc-seg">2026</span>
+              </span>
+            </time>
+          </div>
+          <p class="section-subtitle">
+            El Powerometro son los 4 indicadores clave que nos dicen cómo está el sistema de generación de energía frente a la temporada seca de El Super Niño.
+          </p>
+        </div>
+
+        <div class="grid-12">
+          <div class="indicators-col">
+            <!-- 1. NIVEL DE EMBALSES -->
+            <article class="card" data-share-id="embalses">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3 class="card-title">Nivel de embalses</h3>
+                  <p class="card-subtitle">El nivel diario. Si baja, se acorta el margen de maniobra.</p>
+                </div>
+                <div class="card-head-actions">
+                  <span class="chip chip-amber">Margen en reducción</span>
+                  <div class="share-wrapper">
+                    <button class="share-btn" type="button" aria-label="Compartir nivel de embalses" aria-expanded="false"></button>
+                    <div class="share-menu" role="menu"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="gauge-wrap" aria-label="Medidor radial: 79,4% de 80% requerido">
+                <svg class="gauge-svg" viewBox="0 0 210 168" fill="none">
+                  <circle cx="105" cy="96" r="78" stroke="rgba(15,23,42,0.09)" stroke-width="14" stroke-linecap="round" stroke-dasharray="367.57 490.09" transform="rotate(135 105 96)"></circle>
+                  <circle class="gauge-arc-glow" cx="105" cy="96" r="78" stroke="#D97706" stroke-width="14" stroke-linecap="round" stroke-dasharray="291.85 490.09" transform="rotate(135 105 96)"></circle>
+                  <g transform="rotate(351 105 96)">
+                    <line x1="170" y1="96" x2="195" y2="96" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"></line>
+                  </g>
+                </svg>
+                <div class="gauge-center">
+                  <div class="gauge-value tabular">79,4%</div>
+                  <div class="gauge-target-label tabular">Meta requerida: 80%</div>
+                </div>
+              </div>
+
+              <p class="kpi-body">
+                Nivel actual de abastecimiento de los embalses, 0,6% por debajo de lo necesitado. Aunque mantiene niveles altos, se está reduciendo el margen de seguridad para afrontar la temporada seca.
+              </p>
+            </article>
+
+            <!-- 2. DEMANDA DE GENERACIÓN ACTUAL -->
+            <article class="card" data-share-id="demanda">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3 class="card-title">Demanda de generación actual</h3>
+                  <p class="card-subtitle">La demanda de energía es lo que se consume hoy.</p>
+                </div>
+                <div class="card-head-actions">
+                  <span class="chip chip-amber">Por encima de lo proyectado</span>
+                  <div class="share-wrapper">
+                    <button class="share-btn" type="button" aria-label="Compartir demanda de generación" aria-expanded="false"></button>
+                    <div class="share-menu" role="menu"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="kpi-hero-block">
+                <div class="kpi-number-row">
+                  <span class="kpi-number-amber tabular">252</span>
+                  <span class="kpi-unit">GWh/día</span>
+                </div>
+                <div class="trend-pill tabular">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7"></path>
+                    <path d="M9 7h8v8"></path>
+                  </svg>
+                  <span>2,5% por encima de lo proyectado</span>
+                </div>
+              </div>
+
+              <p class="kpi-body">
+                La demanda eléctrica diaria supera la proyección oficial de referencia, incrementando la presión sobre el despacho hídrico y térmico del sistema interconectado.
+              </p>
+            </article>
+
+            <!-- 3. DÉFICIT DE GENERACIÓN -->
+            <article class="card" data-share-id="deficit">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3 class="card-title">Déficit de generación</h3>
+                  <p class="card-subtitle">La diferencia entre lo que se necesita y lo que el agua alcanza a producir.</p>
+                </div>
+                <div class="card-head-actions">
+                  <span class="chip chip-red">Déficit acumulado</span>
+                  <div class="share-wrapper">
+                    <button class="share-btn" type="button" aria-label="Compartir déficit de generación" aria-expanded="false"></button>
+                    <div class="share-menu" role="menu"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="kpi-hero-block">
+                <div class="kpi-number-row">
+                  <span class="kpi-number-red tabular">1.479</span>
+                  <span class="kpi-unit">GWh</span>
+                </div>
+
+                <div class="scale-bar-wrap" aria-label="Equivalente a 12 puntos de la escala de embalses">
+                  <div class="scale-bar-track">
+                    <div class="scale-bar-fill-red"></div>
+                  </div>
+                  <div class="scale-bar-labels tabular">
+                    <span>0%</span>
+                    <strong>12 pts de embalses</strong>
+                    <span>100%</span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="kpi-body">
+                Déficit de generación desde septiembre, equivalentes a 12 puntos de los embalses.
+              </p>
+            </article>
+
+            <!-- 4. GENERACIÓN TÉRMICA ACTUAL -->
+            <article class="card" data-share-id="termica">
+              <div class="card-head">
+                <div class="card-title-group">
+                  <h3 class="card-title">Generación térmica actual</h3>
+                  <p class="card-subtitle">Es la que cubre ese hueco del déficit y la que permite no vaciar los embalses.</p>
+                </div>
+                <div class="card-head-actions">
+                  <span class="chip chip-amber">Por debajo del requerimiento</span>
+                  <div class="share-wrapper">
+                    <button class="share-btn" type="button" aria-label="Compartir generación térmica" aria-expanded="false"></button>
+                    <div class="share-menu" role="menu"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="kpi-hero-block">
+                <div class="kpi-number-row">
+                  <span class="kpi-number-dark tabular">100</span>
+                  <span class="kpi-unit">GWh/día</span>
+                </div>
+                <div class="target-subline tabular">Requerimiento vigente: 105 GWh/día</div>
+
+                <div class="thermal-bar-wrap" aria-label="100 de 105 GWh/día requeridos, faltante de 5 GWh/día">
+                  <div class="thermal-bar-track">
+                    <div class="thermal-bar-current"></div>
+                    <div class="thermal-bar-gap"></div>
+                  </div>
+                  <div class="thermal-bar-legend tabular">
+                    <span>Actual: 100 GWh/día</span>
+                    <span class="gap-text">Faltante: 5 GWh/día</span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="kpi-body">
+                Lo que las generadoras térmicas están produciendo actualmente.
+              </p>
+            </article>
+          </div>
+
+        </div>
+
+        <div class="indicators-callout">
+          <strong>COMENTARIO POWEROMETRO:</strong> Las condiciones hidrológicas en materia de la cantidad de agua de lluvia que está cayendo sobre los embalses que abastecen a las generadoras hidroeléctricas están por debajo de lo previsto y la demanda crece por encima de las proyecciones. El respaldo de las generadoras termoeléctricas será determinante para preservar los embalses y sostener la confiabilidad energética durante El Super Niño.
+        </div>
+      </section>
+
+      <!-- ================= SECCIÓN 2: ESCENARIOS (TABLA INTERACTIVA) ================= -->
+      <section class="section scn-viz" aria-labelledby="sec-escenarios">
+        <div class="section-header">
+          <h2 id="sec-escenarios" class="section-title">Escenarios: ¿cuándo cruzan los embalses el umbral del 30%?</h2>
+          <p class="section-subtitle">
+            Punto de partida: <b>79,4%</b> de capacidad útil al 11 de diciembre de 2026, con la demanda actual. La fecha de cruce depende de dos variables: la <b>hidrología</b> de los próximos meses y <b>cuánta generación térmica</b> se mantenga despachada.
+          </p>
+        </div>
+
+        <div class="sv-card">
+          <div class="sv-card-head">
+            <h3 class="sv-card-title">Escenarios</h3>
+            <div class="sv-controls">
+              <p class="sv-hint" id="sv-hint">Haz clic en un escenario para revelar sus resultados.</p>
+              <button type="button" class="sv-ghost-btn" id="sv-reveal" aria-pressed="false">Ver todos los escenarios</button>
+            </div>
+          </div>
+          <p class="sv-swipe">Desliza la tabla horizontalmente para ver todas las columnas →</p>
+          <div class="sv-tbl-scroll">
+            <table>
+              <caption>Fecha en que los embalses llegan al 30% según aportes hídricos y generación térmica.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Aportes hídricos</th>
+                  <th scope="col"><span class="sv-th-long">Generación térmica</span><span class="sv-th-short">Térmica</span></th>
+                  <th scope="col"><span class="sv-th-long">Embalses llegan a 30%</span><span class="sv-th-short">Llega a 30%</span></th>
+                  <th scope="col"><span class="sv-th-long">Nivel al 30 abr</span><span class="sv-th-short">30 abr</span></th>
+                  <th scope="col"><span class="sv-th-long">Racionamiento que sostiene 30%</span><span class="sv-th-short">Racionamiento</span></th>
+                </tr>
+              </thead>
+              <tbody id="sv-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sv-readout" id="sv-readout" aria-live="polite"></div>
+
+        <p class="sv-foot">Punto de partida: 79,4% de capacidad útil al 11 dic 2026, con la demanda actual. Las fechas de cruce, los niveles al 30 de abril y los porcentajes de racionamiento son los valores publicados para cada escenario.</p>
+      </section>
+
+      <!-- ================= COMPARTE EL POWEROMETRO ================= -->
+      <section class="section" aria-label="Comparte el Powerometro">
+        <div class="share-cta">
+          <button id="shareCtaBtn" type="button" class="share-cta-btn" aria-expanded="false" aria-controls="shareCtaPanel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+            <span>Comparto el Powerometro</span>
+          </button>
+          <!-- Opciones para compartir el enlace (se llenan desde el script; URL en SHARE_CTA_URL) -->
+          <div id="shareCtaPanel" class="share-cta-panel" role="group" aria-label="Compartir powerometro.com"></div>
+          <p class="share-cta-desc">Comparte con familiares y amigos. Juntos cuidemos la energía de Colombia.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ================= SECCIÓN 3: RECOMENDACIONES DE AHORRO (DARK BAND) ================= -->
+  <section class="dark-band" aria-labelledby="sec-recomendaciones">
+    <div class="band-inner">
+      <div class="section-header">
+        <h2 id="sec-recomendaciones" class="section-title">Recomendaciones de ahorro</h2>
+        <p class="section-subtitle">
+          Da clic para encender cada categoría y ver las recomendaciones de ahorro de energía.
+        </p>
+      </div>
+
+      <div class="rec-grid">
+        <!-- 1. Hogares -->
+        <article class="rec-card" data-cat="hogares" data-share-id="recHogares">
+          <div class="rec-card-top">
+            <div class="share-wrapper">
+              <button class="share-btn" type="button" aria-label="Compartir recomendaciones para hogares" aria-expanded="false"></button>
+              <div class="share-menu" role="menu"></div>
+            </div>
+          </div>
+
+          <button class="rec-trigger" type="button" aria-expanded="false">
+            <div class="rec-big-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5L12 3l9 7.5"></path>
+                <path d="M5 9.5V20a1 1 0 001 1h12a1 1 0 001-1V9.5"></path>
+                <path d="M9 21v-6h6v6"></path>
+              </svg>
+            </div>
+            <h3 class="rec-cat-title">Hogares</h3>
+            <p class="rec-cat-sub">Consumo residencial diario</p>
+            <span class="rec-toggle-pill">
+              <span class="rec-toggle-label">Ver recomendaciones</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+
+          <div class="rec-panel">
+            <ol class="rec-list">
+              <li class="rec-item"><span class="rec-num tabular">1.</span><span>Mantén el aire acondicionado entre 22 y 24 °C. Cada grado por debajo aumenta el consumo en 7%.</span></li>
+              <li class="rec-item"><span class="rec-num tabular">2.</span><span>Programa el temporizador del aire para que se apague de madrugada, cuando ya baja el calor.</span></li>
+              <li class="rec-item"><span class="rec-num tabular">3.</span><span>Prende primero el ventilador de techo y deja el aire para cuando de verdad haga falta.</span></li>
+              <li class="rec-item"><span class="rec-num tabular">4.</span><span>Reduce el uso de electrodomésticos como lavadora y plancha, sobre todo de las 6 p. m. a las 9 p. m.</span></li>
+              <li class="rec-item"><span class="rec-num tabular">5.</span><span>Cambia las luces de Navidad por LED y apágalas al acostarte.</span></li>
+            </ol>
+          </div>
+        </article>
+
+        <!-- 2. Negocios -->
+        <article class="rec-card" data-cat="negocios" data-share-id="recNegocios">
+          <div class="rec-card-top">
+            <div class="share-wrapper">
+              <button class="share-btn" type="button" aria-label="Compartir recomendaciones para negocios" aria-expanded="false"></button>
+              <div class="share-menu" role="menu"></div>
+            </div>
+          </div>
+
+          <button class="rec-trigger" type="button" aria-expanded="false">
+            <div class="rec-big-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l1-4h16l1 4"></path>
+                <path d="M4 9v11h16V9"></path>
+                <path d="M9 20v-6h6v6"></path>
+              </svg>
+            </div>
+            <h3 class="rec-cat-title">Negocios</h3>
+            <p class="rec-cat-sub">Comercio y oficinas</p>
+            <span class="rec-toggle-pill">
+              <span class="rec-toggle-label">Ver recomendaciones</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+
+          <div class="rec-panel">
+            <ol class="rec-list">
+              <li class="rec-item"><span class="rec-num tabular">1.</span><span>Cierra la puerta del local mientras el aire esté prendido. Es la fuga más común del comercio en la costa.</span></li>
+              <li class="rec-item"><span class="rec-num tabular">2.</span><span>Apaga el aire donde no hay gente —bodegas, baños, salones vacíos— y deja escrita una rutina de cierre: el último que sale apaga todo.</span></li>
+              <li class="rec-item"><span class="rec-num tabular">3.</span><span>Programa el mantenimiento de los aires. Lava los filtros cada mes y revisa gas y serpentines cada semestre.</span></li>
+              <li class="rec-item"><span class="rec-num tabular">4.</span><span>Sella y despeja la refrigeración. Cambia empaques vencidos y deja espacio libre detrás de neveras y congeladores.</span></li>
+              <li class="rec-item"><span class="rec-num tabular">5.</span><span>Conecta avisos, vitrinas y decoración a un timer o fotocelda, y pásalos a LED.</span></li>
+            </ol>
+          </div>
+        </article>
+
+        <!-- 3. Industria -->
+        <article class="rec-card" data-cat="industria" data-share-id="recIndustria">
+          <div class="rec-card-top">
+            <div class="share-wrapper">
+              <button class="share-btn" type="button" aria-label="Compartir recomendaciones para industria" aria-expanded="false"></button>
+              <div class="share-menu" role="menu"></div>
+            </div>
+          </div>
+
+          <button class="rec-trigger" type="button" aria-expanded="false">
+            <div class="rec-big-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 20h20"></path>
+                <path d="M4 20V10l6 4V10l6 4V6l4 2v12"></path>
+              </svg>
+            </div>
+            <h3 class="rec-cat-title">Industria</h3>
+            <p class="rec-cat-sub">Manufactura y gran demanda</p>
+            <span class="rec-toggle-pill">
+              <span class="rec-toggle-label">Ver recomendaciones</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+
+          <div class="rec-panel">
+            <ol class="rec-list">
+              <li class="rec-item"><span class="rec-num tabular">1.</span><span>Instala variadores de velocidad y cambia los motores viejos por motores de alta eficiencia. Los motores son cerca de dos terceras partes del consumo industrial.</span></li>
+              <li class="rec-item"><span class="rec-num tabular">2.</span><span>Tapa las fugas de aire comprimido y baja la presión de operación. En plantas sin control, las fugas se llevan entre 20% y 30% del aire producido.</span></li>
+              <li class="rec-item"><span class="rec-num tabular">3.</span><span>Aísla tuberías y tanques, recupera el calor de los gases de escape y limpia los condensadores de los chillers.</span></li>
+              <li class="rec-item"><span class="rec-num tabular">4.</span><span>Mueve las cargas pesadas fuera de la hora pico y corrige el factor de potencia con banco de condensadores, para dejar de pagar penalizaciones.</span></li>
+              <li class="rec-item"><span class="rec-num tabular">5.</span><span>Mide por proceso. Instala submedidores por área y elimina el consumo en vacío: equipos prendidos sin producir.</span></li>
+            </ol>
+          </div>
+        </article>
+
+        <!-- 4. Ciudad -->
+        <article class="rec-card" data-cat="ciudad" data-share-id="recCiudad">
+          <div class="rec-card-top">
+            <div class="share-wrapper">
+              <button class="share-btn" type="button" aria-label="Compartir recomendaciones para ciudades" aria-expanded="false"></button>
+              <div class="share-menu" role="menu"></div>
+            </div>
+          </div>
+
+          <button class="rec-trigger" type="button" aria-expanded="false">
+            <div class="rec-big-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18"></path>
+                <path d="M5 21V7l5-3v17"></path>
+                <path d="M10 21V11l4-2v12"></path>
+                <path d="M14 21V5l5 2v14"></path>
+              </svg>
+            </div>
+            <h3 class="rec-cat-title">Ciudades</h3>
+            <p class="rec-cat-sub">Infraestructura urbana y movilidad</p>
+            <span class="rec-toggle-pill">
+              <span class="rec-toggle-label">Ver recomendaciones</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+
+          <div class="rec-panel">
+            <ol class="rec-list">
+              <li class="rec-item"><span class="rec-num tabular">1.</span><span>Cambia el alumbrado público a LED y atenúalo en la madrugada con telegestión. Es la mayor cuenta de luz de cualquier municipio.</span></li>
+              <li class="rec-item"><span class="rec-num tabular">2.</span><span>Programa el bombeo de agua fuera de la hora pico y ponle variadores a las bombas.</span></li>
+              <li class="rec-item"><span class="rec-num tabular">3.</span><span>Audita los edificios públicos —hospitales, colegios y oficinas— y déjalos con aire entre 22 y 24 °C y apagado automático al cerrar la jornada.</span></li>
+              <li class="rec-item"><span class="rec-num tabular">4.</span><span>Enciende el alumbrado navideño solo en una franja definida y repara las fotoceldas.</span></li>
+              <li class="rec-item"><span class="rec-num tabular">5.</span><span>Instala paneles solares en techos de colegios, mercados y centros de salud. La costa tiene la mejor radiación solar del país.</span></li>
+            </ol>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>Fuentes: XM · ASIC · CREG. Datos actualizados al 11 dic 2026.</p>
+      <p>Las proyecciones de escenarios son estimaciones y pueden variar según las condiciones hidrológicas y de demanda.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ================= TEXTOS PRECARGADOS POR DATO =================
+      const SHARE_CONTENT = {
+        embalses: 'El nivel de embalses en Colombia se ubica en 79,4%, 0,6% por debajo del 80% requerido y con margen de seguridad en reducción ante El Super Niño. Fuente: XM · ASIC · CREG.',
+        demanda: 'La demanda de generación eléctrica en Colombia alcanza los 252 GWh/día, un 2,5% por encima de lo proyectado oficialmente. Fuente: XM · ASIC · CREG.',
+        deficit: 'Colombia acumula un déficit de generación de 1.479 GWh desde septiembre, equivalente a 12 puntos de la capacidad de los embalses. Fuente: XM · ASIC · CREG.',
+        termica: 'La generación térmica actual en Colombia es de 100 GWh/día frente a un requerimiento vigente de 105 GWh/día (faltante de 5 GWh/día). Fuente: XM · ASIC · CREG.',
+        escenario1: 'Escenario CREG: con 100 GWh/día térmicos los embalses llegan al 30% el 14 de abril (1% de racionamiento); subir a 105 GWh/día evita el umbral por completo. Fuente: XM · ASIC · CREG.',
+        escenario2: 'Escenario de estrés hídrico severo: los embalses bajarían al 30% el 18 de marzo (100 GWh/día) o el 28 de marzo (105 GWh/día), requiriendo entre 4% y 6% de racionamiento. Fuente: XM · ASIC · CREG.',
+        escenario3: 'Con la situación hídrica de los últimos 30 días, los embalses llegarían al 30% el 5 de marzo (100 GWh/día) o el 11 de marzo (105 GWh/día). Fuente: XM · ASIC · CREG.',
+        recHogares: '5 medidas para hogares: aire entre 22 y 24 °C, ventilador antes que aire y menos lavadora y plancha de 6 p. m. a 9 p. m. Fuente: XM · ASIC · CREG.',
+        recNegocios: '5 medidas para negocios: puerta cerrada con el aire prendido, rutina de cierre que apaga todo y avisos y vitrinas con timer y LED. Fuente: XM · ASIC · CREG.',
+        recIndustria: '5 medidas para industria: variadores y motores eficientes, cero fugas de aire comprimido y cargas pesadas fuera de la hora pico. Fuente: XM · ASIC · CREG.',
+        recCiudad: '5 medidas para ciudades: alumbrado público LED con telegestión, bombeo de agua fuera de la hora pico y paneles solares en edificios públicos. Fuente: XM · ASIC · CREG.'
+      };
+
+      // ================= ICONOS LINEALES MONOCROMÁTICOS =================
+      const ICONS = {
+        share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>',
+        x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"></path><path d="M20 4L4 20"></path></svg>',
+        whatsapp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 01-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1121 11.5z"></path></svg>',
+        linkedin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><line x1="8" y1="11" x2="8" y2="16"></line><line x1="8" y1="8" x2="8" y2="8.01"></line><path d="M12 16v-5"></path><path d="M16 16v-3a2 2 0 00-4 0"></path></svg>',
+        facebook: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path></svg>',
+        copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path></svg>'
+      };
+
+      function closeAllShareMenus(exceptMenu) {
+        document.querySelectorAll('.share-menu.open').forEach(function (menu) {
+          if (menu !== exceptMenu) {
+            menu.classList.remove('open');
+            const btn = menu.parentElement.querySelector('.share-btn');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      function buildShareMenu(menu, shareId) {
+        const text = SHARE_CONTENT[shareId] || '';
+        const encodedText = encodeURIComponent(text);
+        const pageUrl = encodeURIComponent(window.location.href);
+
+        const items = [
+          { label: 'X', icon: ICONS.x, action: function () { window.open('https://twitter.com/intent/tweet?text=' + encodedText, '_blank', 'noopener,noreferrer'); } },
+          { label: 'WhatsApp', icon: ICONS.whatsapp, action: function () { window.open('https://wa.me/?text=' + encodedText, '_blank', 'noopener,noreferrer'); } },
+          { label: 'LinkedIn', icon: ICONS.linkedin, action: function () { window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + pageUrl + '&summary=' + encodedText, '_blank', 'noopener,noreferrer'); } },
+          { label: 'Facebook', icon: ICONS.facebook, action: function () { window.open('https://www.facebook.com/sharer/sharer.php?u=' + pageUrl + '&quote=' + encodedText, '_blank', 'noopener,noreferrer'); } }
+        ];
+
+        items.forEach(function (item) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'share-menu-item';
+          btn.setAttribute('role', 'menuitem');
+          btn.innerHTML = item.icon + '<span>' + item.label + '</span>';
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            item.action();
+            closeAllShareMenus(null);
+          });
+          menu.appendChild(btn);
+        });
+
+        const divider = document.createElement('div');
+        divider.className = 'share-menu-divider';
+        menu.appendChild(divider);
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'share-menu-item';
+        copyBtn.setAttribute('role', 'menuitem');
+        copyBtn.innerHTML = ICONS.copy + '<span>Copiar texto</span>';
+        copyBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const labelSpan = copyBtn.querySelector('span');
+          const finishCopy = function () {
+            labelSpan.textContent = 'Texto copiado';
+            setTimeout(function () {
+              labelSpan.textContent = 'Copiar texto';
+              closeAllShareMenus(null);
+            }, 900);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(finishCopy).catch(finishCopy);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (_) {}
+            document.body.removeChild(ta);
+            finishCopy();
+          }
+        });
+        menu.appendChild(copyBtn);
+      }
+
+      document.querySelectorAll('.share-wrapper').forEach(function (wrapper) {
+        const btn = wrapper.querySelector('.share-btn');
+        const menu = wrapper.querySelector('.share-menu');
+        const host = wrapper.closest('[data-share-id]');
+        const shareId = btn.getAttribute('data-share-id') || (host ? host.getAttribute('data-share-id') : '');
+
+        btn.innerHTML = ICONS.share;
+        buildShareMenu(menu, shareId);
+
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = menu.classList.contains('open');
+          closeAllShareMenus(menu);
+          menu.classList.toggle('open', !isOpen);
+          btn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      });
+
+      document.addEventListener('click', function () {
+        closeAllShareMenus(null);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeAllShareMenus(null);
+      });
+
+      // ================= RECOMENDACIONES CLICK-TO-REVEAL =================
+      document.querySelectorAll('.rec-card').forEach(function (card) {
+        const trigger = card.querySelector('.rec-trigger');
+        const label = card.querySelector('.rec-toggle-label');
+        if (!trigger) return;
+
+        trigger.addEventListener('click', function () {
+          const isOpen = card.classList.toggle('is-open');
+          trigger.setAttribute('aria-expanded', String(isOpen));
+          if (label) {
+            label.textContent = isOpen ? 'Ocultar recomendaciones' : 'Ver recomendaciones';
+          }
+        });
+      });
+
+      // ================= VIDEO HERO: REINICIO 5 s DESPUÉS DE TERMINAR =================
+      const heroVideo = document.getElementById('hero-video');
+      if (heroVideo) {
+        heroVideo.addEventListener('ended', function () {
+          setTimeout(function () {
+            heroVideo.currentTime = 0;
+            const p = heroVideo.play();
+            if (p && p.catch) p.catch(function () {});
+          }, 5000);
+        });
+      }
+
+      // ================= COMPARTE EL POWEROMETRO =================
+      const SHARE_CTA_URL = 'https://powerometro.com';
+      const SHARE_CTA_TEXT = 'Conoce el Powerometro: los 4 indicadores clave de la situación energética de Colombia frente a El Super Niño. Juntos cuidemos la energía.';
+      const ctaBtn = document.getElementById('shareCtaBtn');
+      const ctaPanel = document.getElementById('shareCtaPanel');
+      if (ctaBtn && ctaPanel) {
+        const u = encodeURIComponent(SHARE_CTA_URL);
+        const t = encodeURIComponent(SHARE_CTA_TEXT);
+        const tu = encodeURIComponent(SHARE_CTA_TEXT + ' ' + SHARE_CTA_URL);
+        const telegramIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"></path><path d="M9 13l12-9"></path></svg>';
+        const options = [
+          { label: 'WhatsApp', icon: ICONS.whatsapp, href: 'https://wa.me/?text=' + tu },
+          { label: 'X', icon: ICONS.x, href: 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u },
+          { label: 'Facebook', icon: ICONS.facebook, href: 'https://www.facebook.com/sharer/sharer.php?u=' + u },
+          { label: 'LinkedIn', icon: ICONS.linkedin, href: 'https://www.linkedin.com/sharing/share-offsite/?url=' + u },
+          { label: 'Telegram', icon: telegramIcon, href: 'https://t.me/share/url?url=' + u + '&text=' + t }
+        ];
+        options.forEach(function (o) {
+          const a = document.createElement('a');
+          a.className = 'share-cta-option';
+          a.href = o.href;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.innerHTML = o.icon + '<span>' + o.label + '</span>';
+          ctaPanel.appendChild(a);
+        });
+
+        const copy = document.createElement('button');
+        copy.type = 'button';
+        copy.className = 'share-cta-option';
+        copy.innerHTML = ICONS.copy + '<span>Copiar enlace</span>';
+        copy.addEventListener('click', function () {
+          const label = copy.querySelector('span');
+          const done = function () {
+            label.textContent = 'Enlace copiado';
+            setTimeout(function () { label.textContent = 'Copiar enlace'; }, 1400);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(SHARE_CTA_URL).then(done).catch(done);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = SHARE_CTA_URL;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (_) {}
+            document.body.removeChild(ta);
+            done();
+          }
+        });
+        ctaPanel.appendChild(copy);
+
+        // En celulares: menú nativo del sistema (Instagram, Messenger, SMS, etc.)
+        if (navigator.share) {
+          const more = document.createElement('button');
+          more.type = 'button';
+          more.className = 'share-cta-option';
+          more.innerHTML = ICONS.share + '<span>Más opciones</span>';
+          more.addEventListener('click', function () {
+            navigator.share({ title: 'Powerometro', text: SHARE_CTA_TEXT, url: SHARE_CTA_URL }).catch(function () {});
+          });
+          ctaPanel.appendChild(more);
+        }
+
+        ctaBtn.addEventListener('click', function () {
+          const open = ctaPanel.classList.toggle('open');
+          ctaBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+    })();
+  </script>
+
+
+  <script>
+    // ================= ESCENARIOS INTERACTIVOS =================
+    (function () {
+      'use strict';
+      var root = document.querySelector('.scn-viz');
+      if (!root) return;
+
+      var SC = [
+        { id: 'creg', n: 1, color: '#84B9F3', name: 'Escenario estimado por la CREG', short: 'Estimado por la CREG',
+          tag: 'Supuesto oficial del regulador', here: false,
+          g100: { days: 124, crossLabel: '14 abr', end: 26, rac: 1 },
+          g105: { days: null, crossLabel: 'Se mantiene arriba', end: 32, rac: 0 } },
+        { id: 'estres', n: 2, color: '#257DE0', name: 'Escenario de estrés hídrico severo', short: 'Estrés hídrico severo',
+          tag: 'Hidrología adversa sostenida', here: false,
+          g100: { days: 97, crossLabel: '18 mar', end: 13, rac: 6 },
+          g105: { days: 107, crossLabel: '28 mar', end: 19, rac: 4 } },
+        { id: 'real', n: 3, color: '#0E3D7E', name: 'Escenario basado en la situación hídrica de los últimos 30 días',
+          short: 'Últimos 30 días', tag: 'Hidrología realmente observada', here: true,
+          g100: { days: 84, crossLabel: '5 mar', end: 0, endLabel: 'Se agota el 30 abr', rac: 10 },
+          g105: { days: 90, crossLabel: '11 mar', end: 5, rac: 8 } }
+      ];
+
+      var COPY = {
+        creg: {
+          g100: { title: 'El supuesto oficial no alcanza con la térmica de hoy',
+            lead: 'Incluso bajo la hidrología que el propio regulador asume como escenario de trabajo, los embalses cruzan el umbral del 30% el 14 de abril y terminan abril en 26%.',
+            body: 'Es el escenario más benigno de los tres y aun así no evita el cruce. El margen que queda es de apenas 1% de racionamiento para sostener el umbral: suficiente para no ser noticia, insuficiente para llamarlo holgura.',
+            pull: 'Si el escenario optimista del regulador ya cruza el umbral, el margen de error del sistema es cero.' },
+          g105: { title: 'El único escenario en el que el sistema no cruza el umbral',
+            lead: 'Con 105 GWh/día —el requerimiento térmico que ya está vigente— los embalses nunca bajan del 30% y cierran abril en 32%.',
+            body: 'Es la única de las seis combinaciones que no exige racionamiento alguno. Y la diferencia con la fila anterior no es la lluvia: es que la generación térmica opere al nivel requerido.',
+            pull: 'La diferencia entre racionar y no racionar son 5 GWh/día de térmica. Nada más.' }
+        },
+        estres: {
+          g100: { title: 'Con hidrología adversa, el umbral se cruza a mediados de marzo',
+            lead: 'Los embalses llegan al 30% el 18 de marzo y terminan abril en 13%, menos de la mitad del umbral de seguridad.',
+            body: 'Sostener el 30% en estas condiciones exigiría un racionamiento del 6% de la demanda. Ya no es un ajuste técnico: es una medida visible para hogares y empresas.',
+            pull: 'Un mes antes que en el escenario del regulador, y con un nivel final de 13%.' },
+          g105: { title: 'La térmica compra diez días, pero no evita el cruce',
+            lead: 'Con 105 GWh/día el cruce se corre del 18 al 28 de marzo y el nivel al 30 de abril sube de 13% a 19%.',
+            body: 'El racionamiento necesario baja de 6% a 4%. La térmica no resuelve una hidrología adversa, pero sí amortigua su profundidad y da tiempo de reacción al sistema.',
+            pull: 'Diez días de margen y seis puntos de embalse: eso es lo que aporta la térmica bajo estrés.' }
+        },
+        real: {
+          g100: { title: 'Con la hidrología real de los últimos 30 días, los embalses se agotan',
+            lead: 'Es el escenario construido con lo que efectivamente ha llovido. Los embalses cruzan el 30% el 5 de marzo y se agotan antes de terminar abril.',
+            body: 'Sostener el umbral exigiría racionar el 10% de la demanda nacional. Y no es una proyección pesimista de laboratorio: es la prolongación de la hidrología que el sistema ya está viviendo.',
+            pull: 'Aquí estamos. Faltan menos de tres meses para el 5 de marzo.' },
+          g105: { title: 'Aun en el peor escenario, la térmica cambia el desenlace',
+            lead: 'Con 105 GWh/día los embalses no se agotan: cierran abril en 5% y el cruce se corre al 11 de marzo.',
+            body: 'El racionamiento baja de 10% a 8%. Es la diferencia entre un sistema tensionado y un sistema sin reservas. Y depende de que las plantas térmicas puedan seguir operando.',
+            pull: 'La térmica es la última línea de defensa del sistema. Operarla cuesta dinero que hoy no se está pagando.' }
+        }
+      };
+
+      var state = { gw: '100', scn: 'real', revealAll: false };
+      var tbody = root.querySelector('#sv-tbody');
+      var readout = root.querySelector('#sv-readout');
+      var revealBtn = root.querySelector('#sv-reveal');
+      var hint = root.querySelector('#sv-hint');
+      var scroller = root.querySelector('.sv-tbl-scroll');
+      function narrow() { return window.innerWidth < 760; }
+
+      function veil(w, sr) {
+        return (sr ? '<span class="sv-sr">Oculto. Haz clic para revelar.</span>' : '') +
+          '<span class="sv-veil" style="width:' + w + 'px" aria-hidden="true"></span>';
+      }
+
+      function renderTable() {
+        tbody.innerHTML = '';
+        SC.forEach(function (sc) {
+          var open = state.revealAll || sc.id === state.scn;
+          ['100', '105'].forEach(function (gw, k) {
+            var d = sc['g' + gw];
+            var tr = document.createElement('tr');
+            tr.tabIndex = 0;
+            tr.setAttribute('aria-selected', (sc.id === state.scn && gw === state.gw) ? 'true' : 'false');
+            tr.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+            if (k === 0) {
+              var td = document.createElement('td');
+              td.className = 'sv-scn-cell';
+              td.rowSpan = 2;
+              td.dataset.open = open ? 'true' : 'false';
+              td.innerHTML = '<span class="sv-bar" style="background:' + sc.color + '"></span>' +
+                '<span class="sv-name">' + (narrow() ? sc.short : sc.name) + '<small>' + sc.tag + '</small>' +
+                (sc.here ? '<span class="sv-here">Aquí estamos</span>' : '') + '</span>' +
+                '<span class="sv-chev" aria-hidden="true">›</span>';
+              tr.appendChild(td);
+            }
+
+            var g = document.createElement('td');
+            g.className = 'sv-gw';
+            g.innerHTML = gw + ' GWh/día<small>' + (gw === '100' ? 'Como hoy' : 'Requerimiento vigente') + '</small>';
+            tr.appendChild(g);
+
+            function delay(i) { return (k * 90 + i * 70) + 'ms'; }
+
+            var c = document.createElement('td');
+            if (open) {
+              c.className = 'sv-date sv-num sv-reveal ' + (d.days === null ? 'safe' : 'crit');
+              c.style.animationDelay = delay(0);
+              c.textContent = (narrow() && d.days === null) ? 'No cruza' : d.crossLabel;
+            } else { c.innerHTML = veil(46, true); }
+            tr.appendChild(c);
+
+            var e = document.createElement('td');
+            if (open) {
+              e.className = 'sv-num sv-reveal';
+              e.style.animationDelay = delay(1);
+              e.textContent = d.endLabel ? (narrow() ? 'Se agota' : d.endLabel) : d.end + '%';
+              if (d.end <= 5) { e.style.color = 'var(--sv-critical)'; e.style.fontWeight = '700'; }
+            } else { e.innerHTML = veil(34, false); }
+            tr.appendChild(e);
+
+            var r = document.createElement('td');
+            if (open) {
+              var cls = d.rac === 0 ? 'none' : (d.rac >= 6 ? 'high' : 'low');
+              var ico = d.rac === 0 ? '✓' : (d.rac >= 6 ? '▲' : '•');
+              r.className = 'sv-reveal';
+              r.style.animationDelay = delay(2);
+              r.innerHTML = '<span class="sv-chip ' + cls + '"><span class="sv-ico">' + ico + '</span>' +
+                (d.rac === 0 ? 'Ninguno' : d.rac + '%') + '</span>';
+            } else { r.innerHTML = veil(56, false); }
+            tr.appendChild(r);
+
+            function pick() {
+              var changed = state.scn !== sc.id;
+              state.scn = sc.id; state.gw = gw; render();
+              if (changed && narrow() && !state.revealAll && scroller.scrollWidth > scroller.clientWidth) {
+                scroller.scrollTo({ left: scroller.scrollWidth - scroller.clientWidth, behavior: 'smooth' });
+              }
+            }
+            tr.addEventListener('click', pick);
+            tr.addEventListener('keydown', function (ev) {
+              if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); }
+            });
+            tbody.appendChild(tr);
+          });
+        });
+
+        revealBtn.setAttribute('aria-pressed', state.revealAll ? 'true' : 'false');
+        revealBtn.textContent = state.revealAll ? 'Ver solo el escenario elegido' : 'Ver todos los escenarios';
+        hint.textContent = state.revealAll
+          ? 'Los seis resultados están a la vista. Haz clic en una fila para analizarla abajo.'
+          : 'Haz clic en un escenario para revelar sus resultados.';
+      }
+
+      function renderReadout() {
+        var sc = SC.filter(function (s) { return s.id === state.scn; })[0];
+        var d = sc['g' + state.gw];
+        var c = COPY[sc.id]['g' + state.gw];
+        readout.style.borderLeftColor = sc.color;
+        var endTxt = d.endLabel ? d.endLabel : d.end + '%';
+        readout.innerHTML =
+          '<div class="sv-ro-top"><span class="sv-kicker">Escenario ' + sc.n + ' · ' + state.gw + ' GWh/día</span>' +
+          (sc.here ? '<span class="sv-here">Aquí estamos</span>' : '') + '</div>' +
+          '<h3>' + c.title + '</h3>' +
+          '<div class="sv-stats">' +
+            '<div class="sv-stat"><div class="k">Cruce del 30%</div>' +
+              '<div class="v ' + (d.days === null ? 'safe' : 'crit') + '">' + d.crossLabel + '</div>' +
+              '<div class="d">' + (d.days === null ? 'No cruza el umbral' : 'A ' + d.days + ' días del 11 dic') + '</div></div>' +
+            '<div class="sv-stat"><div class="k">Nivel al 30 abr</div>' +
+              '<div class="v' + (d.end <= 5 ? ' crit' : '') + '">' + endTxt + '</div>' +
+              '<div class="d">Desde 79,4% hoy</div></div>' +
+            '<div class="sv-stat"><div class="k">Racionamiento</div>' +
+              '<div class="v ' + (d.rac === 0 ? 'safe' : (d.rac >= 6 ? 'crit' : '')) + '">' + (d.rac === 0 ? 'Ninguno' : d.rac + '%') + '</div>' +
+              '<div class="d">Para sostener el 30%</div></div>' +
+          '</div>' +
+          '<p class="sv-lead">' + c.lead + '</p>' +
+          '<p>' + c.body + '</p>' +
+          '<div class="sv-pull"><b>COMENTARIO POWEROMETRO:</b> ' + c.pull + '</div>';
+      }
+
+      function render() { renderTable(); renderReadout(); }
+
+      revealBtn.addEventListener('click', function () { state.revealAll = !state.revealAll; render(); });
+      var rt, lastNarrow = narrow();
+      window.addEventListener('resize', function () {
+        clearTimeout(rt);
+        rt = setTimeout(function () { if (narrow() !== lastNarrow) { lastNarrow = narrow(); render(); } }, 160);
+      });
+
+      render();
+    })();
+  </script>
+</body></html>
